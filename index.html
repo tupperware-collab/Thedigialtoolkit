@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11152d">
+<title>The Different Brain Toolkit</title>
+<style>
+:root{--navy:#11152d;--panel:#1b2140;--panel2:#242b50;--teal:#54dfcf;--purple:#a98bff;--yellow:#ffd76a;--ink:#f6f5ff;--muted:#c3c5d8;--line:#3a4168}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29204c 0,#11152d 42%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;font-weight:700;background:var(--teal);color:#10202a}
+button.secondary{background:#30385f;color:var(--ink);border:1px solid var(--line)}button.purple{background:var(--purple);color:#1b1730}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+header{max-width:1100px;margin:auto;padding:28px 20px 12px}.brand{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.04;margin:8px 0 10px}h1 span{color:var(--yellow)}.sub{color:var(--muted);max-width:650px;margin:0}
+.wrap{max-width:1100px;margin:auto;padding:18px 20px 60px;display:grid;grid-template-columns:245px 1fr;gap:18px}
+nav,.panel,.toolcard{background:rgba(27,33,64,.94);border:1px solid var(--line);border-radius:20px}
+nav{padding:12px;height:max-content;position:sticky;top:12px}nav button{width:100%;text-align:left;background:transparent;color:var(--muted);margin:2px 0;padding:11px 12px}nav button.active,nav button:hover{background:#30385f;color:white}nav .small{font-size:.78rem;color:var(--muted);padding:12px}
+main{min-width:0}.panel{padding:clamp(18px,4vw,30px);margin-bottom:16px}.eyebrow{color:var(--teal);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+h2{font-size:1.65rem;margin:4px 0 8px}h3{margin:0 0 6px;font-size:1.08rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.toolcard{padding:18px;text-align:left;color:var(--ink);display:block;width:100%;transition:.15s}.toolcard:hover{transform:translateY(-2px);border-color:var(--teal)}.toolcard .emoji{font-size:1.5rem}.toolcard p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:700;margin:14px 0 6px}textarea,input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#10152e;color:var(--ink)}textarea{min-height:115px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.result{background:#111831;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;white-space:pre-wrap}
+.task{display:flex;gap:10px;align-items:flex-start;background:#111831;border:1px solid var(--line);padding:11px;border-radius:12px;margin:8px 0}.task input{width:auto;margin-top:5px;accent-color:var(--teal)}.task.done span{text-decoration:line-through;color:#9298b6}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills button{background:#30385f;color:var(--ink)}.pills button.chosen{background:var(--yellow);color:#25203b}
+.bigtime{font-size:3.5rem;font-weight:850;text-align:center;color:var(--yellow);font-variant-numeric:tabular-nums;margin:10px}
+.progress{height:9px;background:#10152e;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--teal),var(--purple));width:0}
+footer{max-width:1100px;margin:auto;padding:0 20px 35px;color:var(--muted);font-size:.82rem}
+.hidden{display:none!important}.note{border-left:4px solid var(--yellow);padding:10px 14px;background:#252743;border-radius:8px;color:var(--muted);margin:14px 0}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;display:flex;overflow-x:auto;gap:4px}nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}nav .small{display:none}}
+</style></head>
+<body>
+<header><div class="brand">Brains &amp; Business presents</div><h1>The Different <span>Brain</span> Toolkit</h1><p class="sub">A calmer place to untangle thoughts, find a next step, and begin again. Use the tool that helps today. You do not have to use them all.</p></header>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-page="home">⌂ &nbsp; Home</button>
+<button data-page="jumble">〰 &nbsp; Brain Unjumble</button>
+<button data-page="start">▶ &nbsp; Just Start</button>
+<button data-page="focus">◷ &nbsp; Focus Zone</button>
+<button data-page="decision">◇ &nbsp; Decision Decoder</button>
+<button data-page="rescue">♡ &nbsp; Overwhelm Rescue</button>
+<button data-page="habit">↻ &nbsp; Habit Helper</button>
+<button data-page="goal">◎ &nbsp; Goal Breaker</button>
+<button data-page="reset">☀ &nbsp; No-Guilt Reset</button>
+<div class="small">Different brains. Bigger possibilities.</div>
+</nav>
+<main>
+<section id="home" class="page">
+<div class="panel"><div class="eyebrow">Start where you are</div><h2>What would help your brain right now?</h2><p class="muted">No perfect routine required. Pick one small support and give yourself permission to keep it simple.</p>
+<div class="grid">
+<button class="toolcard" data-go="jumble"><span class="emoji">🧠</span><h3>Brain Unjumble</h3><p>Get the thoughts out of your head and into a manageable list.</p></button>
+<button class="toolcard" data-go="start"><span class="emoji">🚦</span><h3>Just Start Button</h3><p>Turn “I need to do this” into one tiny first move.</p></button>
+<button class="toolcard" data-go="focus"><span class="emoji">⏳</span><h3>Focus Zone</h3><p>Try a short, adjustable focus session.</p></button>
+<button class="toolcard" data-go="decision"><span class="emoji">🧭</span><h3>Decision Decoder</h3><p>Sort a decision without needing the perfect answer.</p></button>
+<button class="toolcard" data-go="rescue"><span class="emoji">🛟</span><h3>Overwhelm Rescue</h3><p>Choose what kind of support you need in this moment.</p></button>
+<button class="toolcard" data-go="habit"><span class="emoji">🌱</span><h3>Habit Helper</h3><p>Make a habit smaller and easier to remember.</p></button>
+<button class="toolcard" data-go="goal"><span class="emoji">🪜</span><h3>Goal Breaker</h3><p>Break a big idea into a first step and a next step.</p></button>
+<button class="toolcard" data-go="reset"><span class="emoji">💛</span><h3>No-Guilt Reset</h3><p>Start again without making yesterday a character flaw.</p></button>
+</div></div>
+<div class="panel"><div class="eyebrow">A gentle reminder</div><h2>You are not behind at being a person.</h2><p class="muted">Your brain does not need to work like everyone else's for you to make progress. Small counts. Pauses count. Starting over counts.</p></div>
+</section>
+<section id="jumble" class="page hidden"><div class="panel"><div class="eyebrow">Tool 01</div><h2>Brain Unjumble</h2><p class="muted">Empty the mental tabs. Write in fragments, repeat yourself, or make no sense. This space is for getting it out.</p><label for="dump">Everything taking up brain space</label><textarea id="dump" placeholder="I need to call… Don't forget… I'm worried about…"></textarea><div class="actions"><button id="sortDump">Turn into a list</button><button class="secondary" id="clearDump">Clear box</button></div><div id="dumpResult"></div></div></section>
+<section id="start" class="page hidden"><div class="panel"><div class="eyebrow">Tool 02</div><h2>Just Start Button</h2><p class="muted">You do not need the whole plan. You need a first move small enough to begin.</p><label for="taskInput">What are you trying to start?</label><input id="taskInput" placeholder="e.g. clean the kitchen, send an email, pay a bill"><div class="actions"><button id="makeStart">Give me a tiny first step</button></div><div id="startResult" class="result hidden"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><div class="eyebrow">Tool 03</div><h2>Focus Zone</h2><p class="muted">Choose a time that feels possible. You can stop when the timer ends—or sooner.</p><div class="pills" id="durations"><button data-min="2">2 min</button><button data-min="5" class="chosen">5 min</button><button data-min="10">10 min</button><button data-min="15">15 min</button><button data-min="25">25 min</button></div><div class="bigtime" id="clock">05:00</div><div class="progress"><div id="bar"></div></div><label for="focusTask">What will you focus on?</label><input id="focusTask" placeholder="One thing only (if possible)"><div class="actions"><button id="timerToggle">Start focus</button><button class="secondary" id="timerReset">Reset</button></div><p class="muted" id="timerMessage">A little progress is still progress.</p></div></section>
+<section id="decision" class="page hidden"><div class="panel"><div class="eyebrow">Tool 04</div><h2>Decision Decoder</h2><p class="muted">When every option feels equally loud, make the decision smaller.</p><label for="decisionText">What are you deciding?</label><input id="decisionText" placeholder="e.g. what to do first"><label for="optionsText">What are the options? (one per line)</label><textarea id="optionsText" placeholder="Option one&#10;Option two&#10;Option three"></textarea><label for="urgency">How time-sensitive is it?</label><select id="urgency"><option value="low">Not urgent</option><option value="medium">Needs attention soon</option><option value="high">Needs action today</option></select><div class="actions"><button id="decode">Help me sort this</button></div><div id="decisionResult" class="result hidden"></div></div></section>
+<section id="rescue" class="page hidden"><div class="panel"><div class="eyebrow">Tool 05</div><h2>Overwhelm Rescue</h2><p class="muted">You don't have to explain everything. Choose the closest description.</p><div class="grid" id="rescueChoices">
+<button class="toolcard" data-rescue="tooMuch"><h3>😵 Too much in my head</h3><p>Everything is competing for attention.</p></button>
+<button class="toolcard" data-rescue="stuck"><h3>🧊 I feel stuck</h3><p>I know I need to do something, but can't begin.</p></button>
+<button class="toolcard" data-rescue="tired"><h3>🔋 My energy is low</h3><p>Even simple things feel like a lot.</p></button>
+<button class="toolcard" data-rescue="emotion"><h3>🌧 My feelings are big</h3><p>I need a moment before I solve anything.</p></button>
+</div><div id="rescueResult" class="result hidden"></div></div></section>
+<section id="habit" class="page hidden"><div class="panel"><div class="eyebrow">Tool 06</div><h2>Habit Helper</h2><p class="muted">Make the habit so small it can fit into a real day—not an imaginary perfect one.</p><label for="habitName">Habit you want to build</label><input id="habitName" placeholder="e.g. drink water, stretch, take a break"><label for="habitCue">When could it naturally fit?</label><input id="habitCue" placeholder="e.g. after I brush my teeth"><label for="habitTiny">What is the two-minute version?</label><input id="habitTiny" placeholder="e.g. take three sips of water"><div class="actions"><button id="saveHabit">Save my tiny habit</button></div><div id="habitList"></div></div></section>
+<section id="goal" class="page hidden"><div class="panel"><div class="eyebrow">Tool 07</div><h2>Goal Breaker</h2><p class="muted">A goal can be exciting and still feel too big. Let's give it a staircase.</p><label for="goalName">What is the goal?</label><input id="goalName" placeholder="A goal, project, or idea"><label for="goalWhy">Why does it matter to you? (optional)</label><input id="goalWhy" placeholder="Your reason"><div class="actions"><button id="breakGoal">Break it into steps</button></div><div id="goalResult" class="result hidden"></div></div></section>
+<section id="reset" class="page hidden"><div class="panel"><div class="eyebrow">Tool 08</div><h2>No-Guilt Reset</h2><p class="muted">A reset is not proof you failed. It is simply a way to meet yourself where you are.</p><div class="result" id="resetQuote">You are allowed to begin again without explaining why you stopped.</div><label>What would make the next 10 minutes a little kinder?</label><div class="pills" id="resetChoices"><button>Drink some water</button><button>Clear one small surface</button><button>Send one message</button><button>Rest without scrolling</button><button>Step outside</button><button>Choose nothing for now</button></div><div id="resetResult" class="result hidden"></div><div class="actions"><button id="newReset" class="purple">Give me another reminder</button></div></div></section>
+</main></div>
+<footer>Brains &amp; Business • Different Brains. Bigger Possibilities.<br>This toolkit is an educational self-support resource, not medical care or a substitute for professional advice. Your entries are saved only in this browser on this device when local storage is available. Use Export to make your own backup.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const storeKey='differentBrainToolkit_v1';
+let data={tasks:[],habits:[]};
+try{data=Object.assign(data,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){}}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='habit')renderHabits()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function renderTasks(target){target.innerHTML='';if(!data.tasks.length){target.textContent='Your list will appear here.';return}
+data.tasks.forEach((t,i)=>{let row=document.createElement('label');row.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{data.tasks[i].done=cb.checked;save();renderTasks(target)};let span=document.createElement('span');span.textContent=t.text;row.append(cb,span);target.append(row)})}
+$('sortDump').onclick=()=>{let lines=$('dump').value.split(/\n|[.!?]\s+/).map(x=>x.trim()).filter(Boolean);if(!lines.length){$('dumpResult').textContent='Add even one thought first. It does not need to be organized.';return}data.tasks=lines.map(text=>({text,done:false}));save();renderTasks($('dumpResult'))};
+$('clearDump').onclick=()=>{$('dump').value='';$('dumpResult').innerHTML=''};
+$('makeStart').onclick=()=>{let t=$('taskInput').value.trim();if(!t){$('startResult').textContent='Type the thing you are trying to start. A messy description is fine.';$('startResult').classList.remove('hidden');return}
+let low=t.toLowerCase(),step='Open the place where this task happens. That is the whole first step.';
+if(/clean|tidy|room|kitchen|laundry/.test(low))step='Pick up or move just five items. Stop there if you want.';
+else if(/email|message|text|call|reply/.test(low))step='Open the message or contact. You do not have to write or send it yet.';
+else if(/bill|pay|money|bank/.test(low))step='Open the bill or account and find the amount or due date. No payment required yet.';
+else if(/write|paper|post|content|project/.test(low))step='Write one messy sentence or one rough bullet. It is allowed to be bad.';
+else if(/shop|buy|order|grocery/.test(low))step='Write down the first one or two things you need. No full list required.';
+$('startResult').textContent='Your tiny first step:\\n'+step+'\\n\\nTry just that. You can decide what comes next afterward.';$('startResult').classList.remove('hidden')};
+let duration=300,remaining=300,timer=null,running=false;
+function drawClock(){$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');$('bar').style.width=((duration-remaining)/duration*100)+'%'}
+document.querySelectorAll('#durations button').forEach(b=>b.onclick=()=>{if(running)return;duration=Number(b.dataset.min)*60;remaining=duration;document.querySelectorAll('#durations button').forEach(x=>x.classList.toggle('chosen',x===b));drawClock()});
+$('timerToggle').onclick=()=>{if(running){clearInterval(timer);running=false;$('timerToggle').textContent='Resume focus';$('timerMessage').textContent='Paused. You can resume or reset.'}else{running=true;$('timerToggle').textContent='Pause';$('timerMessage').textContent='One thing. One moment. That is enough.';timer=setInterval(()=>{remaining--;drawClock();if(remaining<=0){clearInterval(timer);running=false;$('timerToggle').textContent='Start again';$('timerMessage').textContent='You did a focus session. Take a breath and decide what you need next.'}},1000)}};
+$('timerReset').onclick=()=>{clearInterval(timer);running=false;remaining=duration;$('timerToggle').textContent='Start focus';$('timerMessage').textContent='A little progress is still progress.';drawClock()};drawClock();
+$('decode').onclick=()=>{let opts=$('optionsText').value.split('\n').map(x=>x.trim()).filter(Boolean),urg=$('urgency').value;let msg;if(!opts.length)msg='List at least two possible options—even imperfect ones. If there is only one, ask what the smallest safe next action is.';else{msg='Try this quick filter:\\n1. Cross out any option that is unsafe or clearly not possible.\\n2. If one option is time-sensitive, handle the smallest necessary part first.\\n3. If the options are equally good, choose the easiest to undo or the one that takes less than 10 minutes.\\n\\nYour options:\\n• '+opts.join('\\n• ')+'\\n\\nYou are choosing a next step, not signing a lifetime contract.';if(urg==='low')msg+='\\n\\nSince it is not urgent, it is okay to pause and revisit this later.';if(urg==='high')msg+='\\n\\nSince it needs attention today, aim for a safe, workable choice—not a perfect one.'}
+$('decisionResult').textContent=msg;$('decisionResult').classList.remove('hidden')};
+const rescue={tooMuch:'Pause the input for a moment. Write down every thought in fragments. Then circle just one thing that truly needs attention today. The rest can wait in the list.',stuck:'Make the task smaller until it feels almost silly. Your only job may be to stand up, open the document, or put one item where it belongs.',tired:'Switch to low-power mode. Choose one essential thing, ask for help if possible, and let “good enough” count. Rest is a valid next step.',emotion:'You do not have to solve anything while your feelings are at full volume. Take a few slow breaths, get comfortable, and name what you feel without judging it.'};
+document.querySelectorAll('[data-rescue]').forEach(b=>b.onclick=()=>{$('rescueResult').textContent=rescue[b.dataset.rescue];$('rescueResult').classList.remove('hidden')});
+function renderHabits(){let box=$('habitList');box.innerHTML='';data.habits.forEach((h,i)=>{let row=document.createElement('div');row.className='task';let txt=document.createElement('span');txt.textContent=h.name+' — '+h.tiny+' (Cue: '+h.cue+')';let del=document.createElement('button');del.className='secondary';del.textContent='Remove';del.onclick=()=>{data.habits.splice(i,1);save();renderHabits()};row.append(txt,del);box.append(row)})}
+$('saveHabit').onclick=()=>{let name=$('habitName').value.trim(),cue=$('habitCue').value.trim(),tiny=$('habitTiny').value.trim();if(!name||!tiny){alert('Add the habit and its tiny version first.');return}data.habits.push({name,cue:cue||'when I remember',tiny});save();$('habitName').value='';$('habitCue').value='';$('habitTiny').value='';renderHabits()};
+$('breakGoal').onclick=()=>{let g=$('goalName').value.trim(),why=$('goalWhy').value.trim();if(!g){$('goalResult').textContent='Name the goal first—even a rough name is enough.';$('goalResult').classList.remove('hidden');return}$('goalResult').textContent='Your goal: '+g+(why?'\\nWhy it matters: '+why:'')+'\\n\\n1. MAKE IT VISIBLE — write what “done” would look like.\\n2. FIND THE FIRST MOVE — choose an action that takes 5 minutes or less.\\n3. PREPARE THE PATH — gather one item, open one tab, or ask one question.\\n4. PICK A CHECK-IN — decide when you will look at it again.\\n\\nFirst move idea: spend five minutes making the next step easier, not finishing the whole goal.';$('goalResult').classList.remove('hidden')};
+const resets=['You are allowed to begin again without explaining why you stopped.','A hard day is not evidence that you are doing life wrong.','You do not have to catch up on everything to take one kind step.','Rest is not a reward you have to earn.','Progress can be quiet, uneven, and still real.'];$('newReset').onclick=()=>{$('resetQuote').textContent=resets[Math.floor(Math.random()*resets.length)];$('resetResult').classList.add('hidden')};
+document.querySelectorAll('#resetChoices button').forEach(b=>b.onclick=()=>{$('resetResult').textContent='Your gentle next step: '+b.textContent+'. Keep it small. You can stop after that.';$('resetResult').classList.remove('hidden')});
+const exportBtn=document.createElement('button');exportBtn.className='secondary';exportBtn.textContent='Export my saved data';exportBtn.onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='different-brain-toolkit-backup.json';a.click();URL.revokeObjectURL(a.href)};document.querySelector('footer').prepend(exportBtn);
+</script></body></html>
